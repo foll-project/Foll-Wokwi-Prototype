@@ -1,0 +1,6 @@
+{
+  "name": "gps",
+  "author": "",
+  "pins": [ "TX", "RX", "VCC", "GND" ],
+  "controls": []
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -57.6, "left": 81.64, "attrs": {} },
+      {
+    "type": "wokwi-slide-switch",
+    "id": "sw_charge",
+    "top": 50,
+    "left": 400,
+    "attrs": {}
+  },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -64.8,
+      "left": 299.4,
+      "attrs": { "volume": "1.0" }
+    },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 71.02, "left": -55.28, "attrs": {} },
+    { "type": "chip-gps", "id": "chip1", "top": 9.6, "left": -96, "attrs": {} },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn1",
+      "top": 92.6,
+      "left": 336,
+      "attrs": { "color": "pink", "xray": "1" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": -168.4, "left": -92.9, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "imu1:VCC", "#69C0F2", [ "h-47.85", "v86.4", "h-28.88" ] ],
+    [ "imu1:GND", "esp:GND.2", "#0A69CF", [ "v-9.6", "h57.68", "v-144", "h163.2", "v48" ] ],
+    [ "imu1:SCL", "esp:22", "#BBDAFC", [ "v-28.8", "h76.88", "v-57.6", "h105.6" ] ],
+    [ "imu1:SDA", "esp:21", "#00A0FF", [ "v-9.6", "h-57.52", "v96", "h297.6", "v-144" ] ],
+    [ "esp:GND.1", "chip1:GND", "#BDF198", [ "h-28.65", "v-76.8", "h-28.8" ] ],
+    [ "esp:16", "chip1:TX", "#33670E", [ "h28.8", "v124.8", "h-336", "v-182.4" ] ],
+    [ "esp:17", "chip1:RX", "#6FE01F", [ "h76.8", "v124.8", "h-355.2" ] ],
+    [ "chip1:VCC", "esp:3V3", "#89E647", [ "h21.01", "v-66.18", "h52.65" ] ],
+    [ "bz1:1", "esp:13", "black", [ "v153.6", "h-259.2", "v-67.2" ] ],
+    [ "bz1:2", "esp:GND.3", "red", [ "v0" ] ],
+    [ "btn1:1.l", "esp:12", "#FF5CB3", [ "h-28.8", "v76.8", "h-268.8", "v-96" ] ],
+    [ "btn1:2.l", "esp:GND.3", "#FFB8DE", [ "v-57.6", "h-57.6", "v-38.2" ] ],
+    [ "sw1:2", "esp:14", "gray", [ "v19.2", "h211.3", "v144", "v48" ] ],
+    [ "sw1:1", "esp:GND.2", "white", [ "v28.8", "h326.4", "v76.8" ] ],
+    [ "sw_charge:1", "esp:GND.3", "black", [] ],
+    [ "sw_charge:2", "esp:15", "orange", [] ]
+  ],
+  "dependencies": {}
+}
